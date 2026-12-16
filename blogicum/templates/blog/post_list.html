@@ -1,0 +1,11 @@
+{% for post in post_list %}
+  <hr>
+  <article>
+    <h2>{{ post.title }}</h2>
+    {% include "blog/post_meta.html" %}
+    <p>{{ post.text|truncatewords:10 }}</p>
+    <a href="{% url 'blog:post_detail' id=post.pk %}">Читать полный текст</a>
+  </article>
+{% empty %}
+  <p>Пока нет публикаций.</p>
+{% endfor %}

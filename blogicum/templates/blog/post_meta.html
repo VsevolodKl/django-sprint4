@@ -1,0 +1,9 @@
+<ul>
+  <li>Место: {% firstof post.location.name "Планета Земля" %}</li>
+  <li>Дата: {{ post.pub_date|date:"d E Y в H:i" }}</li>
+  <li>Автор: {{ post.author.username }}</li>
+  <li>
+    Категория:
+    <a href="{% url 'blog:category_posts' category_slug=post.category.slug %}">{{ post.category.title }}</a>
+  </li>
+</ul>
